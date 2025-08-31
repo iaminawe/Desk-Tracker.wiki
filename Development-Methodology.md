@@ -109,59 +109,83 @@ mcp__ruv-swarm__task_orchestrate task="Implement from pseudocode" strategy=adapt
 
 ## Swarm Orchestration
 
-### Topology Types
+> **For comprehensive swarm orchestration details, see the dedicated [Swarm Orchestration](Swarm-Orchestration) guide.**
+
+### Quick Reference: Topology Selection
 
 #### Hierarchical (Recommended for SPARC)
 ```bash
 mcp__ruv-swarm__swarm_init topology=hierarchical maxAgents=10 strategy=adaptive
 ```
-- Best for: Phase coordination, complex features
-- Structure: Tree-like with coordinator at top
-- Use when: Building new features, major refactoring
+- **Best for**: Phase coordination, complex features, epic execution
+- **Structure**: Tree-like with coordinator managing sub-agents
+- **Use when**: Building new features, major refactoring, SPARC workflow
 
-#### Mesh
+#### Mesh (Peer Collaboration)
 ```bash
 mcp__ruv-swarm__swarm_init topology=mesh maxAgents=8 strategy=balanced
 ```
-- Best for: Peer-to-peer collaboration
-- Structure: Fully connected agents
-- Use when: Code reviews, collaborative debugging
+- **Best for**: Peer-to-peer collaboration, consensus building
+- **Structure**: Fully connected agents with equal authority
+- **Use when**: Code reviews, collaborative debugging, architecture decisions
 
-#### Star
+#### Star (Simple Coordination)
 ```bash
 mcp__ruv-swarm__swarm_init topology=star maxAgents=5 strategy=specialized
 ```
-- Best for: Centralized coordination
-- Structure: Central hub with radiating agents
-- Use when: Simple tasks, quick fixes
+- **Best for**: Centralized coordination, quick tasks
+- **Structure**: Central hub with specialized radiating agents
+- **Use when**: Simple tasks, bug fixes, focused improvements
+
+#### Ring (Sequential Processing)
+```bash
+mcp__ruv-swarm__swarm_init topology=ring maxAgents=6 strategy=sequential
+```
+- **Best for**: Pipeline processing, ordered workflows
+- **Structure**: Circular chain of agents
+- **Use when**: Multi-stage builds, validation chains, CI/CD
 
 ## Workflow Examples
 
-### Feature Development
+### Feature Development (Full SPARC + Swarm)
 ```yaml
 1. Initialize SPARC swarm:
    mcp__ruv-swarm__swarm_init topology=hierarchical maxAgents=10
+   mcp__ruv-swarm__agent_spawn type=coordinator name=SPARCCoord
 
 2. Specification Phase:
    /pm:prd-new [feature-name]
-   Spawn: SpecAnalyst agent
+   mcp__ruv-swarm__agent_spawn type=analyst name=SpecAnalyst
+   mcp__ruv-swarm__agent_spawn type=analyst name=EdgeCaseAnalyst
+   mcp__ruv-swarm__task_orchestrate task="Define specifications" strategy=adaptive
 
 3. Pseudocode Phase:
    /pm:prd-parse [feature-name]
-   Spawn: PseudoDesigner agent
+   mcp__ruv-swarm__agent_spawn type=architect name=PseudoDesigner
+   mcp__ruv-swarm__task_orchestrate task="Design algorithms" strategy=sequential
 
 4. Architecture Phase:
    /pm:epic-decompose [feature-name]
-   Spawn: SystemArchitect agent
+   mcp__ruv-swarm__agent_spawn type=architect name=SystemArchitect
+   mcp__ruv-swarm__agent_spawn type=architect name=APIDesigner
+   mcp__ruv-swarm__task_orchestrate task="Design architecture" strategy=balanced
 
 5. Refinement Phase:
-   Spawn: Refiner agent
-   Run performance benchmarks
+   mcp__ruv-swarm__agent_spawn type=optimizer name=PerfOptimizer
+   mcp__ruv-swarm__agent_spawn type=optimizer name=SecurityAuditor
+   mcp__ruv-swarm__benchmark_run type=all iterations=10
+   mcp__ruv-swarm__task_orchestrate task="Optimize design" strategy=parallel
 
 6. Code Phase:
    /pm:epic-sync [feature-name]
-   Spawn: Parallel coder swarm
-   Execute with tests
+   mcp__ruv-swarm__agent_spawn type=coder name=BackendDev capabilities=["nodejs","prisma"]
+   mcp__ruv-swarm__agent_spawn type=coder name=FrontendDev capabilities=["react","nextjs"]
+   mcp__ruv-swarm__agent_spawn type=coder name=TestDev capabilities=["playwright","jest"]
+   mcp__ruv-swarm__task_orchestrate task="Implement with tests" strategy=parallel
+   
+7. Validation:
+   mcp__ruv-swarm__task_status detailed=true
+   mcp__ruv-swarm__task_results format=detailed
 ```
 
 ### Bug Fix

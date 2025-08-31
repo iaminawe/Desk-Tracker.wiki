@@ -5,11 +5,12 @@ Welcome to the Office Tracker development wiki! This comprehensive documentation
 ## 🚀 Quick Links
 
 - [Development Methodology](Development-Methodology)
+- [Swarm Orchestration](Swarm-Orchestration) - AI-powered parallel execution
+- [Project Management](Project-Management) - Epic > Task workflow
 - [Architecture Overview](Architecture-Overview)
 - [API Documentation](API-Documentation)
 - [Testing Strategy](Testing-Strategy)
 - [Deployment Guide](Deployment-Guide)
-- [Project Management](Project-Management)
 
 ## 📋 Project Overview
 
@@ -36,13 +37,15 @@ C - Code: Implement with tests
 
 ```
 Epic (Feature/Initiative)
-├── Ticket (User Story)
-│   ├── Task (Implementation)
-│   ├── Task (Testing)
-│   └── Task (Documentation)
-└── Ticket (User Story)
-    └── Tasks...
+├── Task 001: Setup and configuration
+├── Task 002: Database implementation
+├── Task 003: API endpoints
+├── Task 004: Frontend components
+├── Task 005: Testing suite
+└── Task 006: Documentation
 ```
+
+Each task includes SPARC phase integration and can be executed in parallel using swarm orchestration.
 
 ## 🔄 Current Status
 
@@ -61,9 +64,10 @@ Epic (Feature/Initiative)
 
 ### For Project Managers
 - [Epic Templates](Epic-Templates) - Standard epic structures
-- [Ticket Templates](Ticket-Templates) - User story formats
+- [Task Templates](Task-Templates) - Task format and metadata
 - [Task Breakdown](Task-Breakdown) - Work decomposition guide
 - [Progress Tracking](Progress-Tracking) - Metrics and reporting
+- [Swarm Orchestration](Swarm-Orchestration) - Execution strategies
 
 ### For DevOps
 - [CI/CD Pipeline](CICD-Pipeline) - GitHub Actions workflows
